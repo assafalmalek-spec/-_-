@@ -79,8 +79,8 @@ function render(){
   <div class="mas"><div class="e">${u.some(t=>late(t))?'🥺':'🦉'}</div><div class="bub">${esc(bubble())}</div></div>
   <div class="bar"><i style="width:${u.length?d/u.length*100:0}%"></i></div>
   ${u.map(t=>`<div class="t ${done(t)?'ok':''} ${late(t)?'late':''}"><span class="ic">${t.icon}</span><div class="x"><b>${esc(t.title)}</b><small>${t.time}${t.note?' · '+esc(t.note):''}</small></div><button class="chk" onclick="mark('${t.id}')">${done(t)?'✓':''}</button></div>`).join('')||'<p style="color:var(--m);text-align:center">لا مهام اليوم</p>'}
-  <button class="fab" onclick="form()">+</button>`}
- else if(V==='plans'){A.innerHTML=`<div class="top">خططي</div><br>${S.tasks.map(t=>`<div class="t"><span class="ic">${t.icon}</span><div class="x"><b>${esc(t.title)}</b><small>${t.days.map(d=>DN[d]).join('، ')} · ${t.time} · إلحاح كل ${t.nag} د</small></div><button class="chk" style="border-color:var(--r)" onclick="del('${t.id}')">🗑</button></div>`).join('')||'<p style="color:var(--m);text-align:center">لا خطط بعد</p>'}<button class="fab" onclick="form()">+</button>`}
+  <button class="fab" onclick="openForm()">+</button>`}
+ else if(V==='plans'){A.innerHTML=`<div class="top">خططي</div><br>${S.tasks.map(t=>`<div class="t"><span class="ic">${t.icon}</span><div class="x"><b>${esc(t.title)}</b><small>${t.days.map(d=>DN[d]).join('، ')} · ${t.time} · إلحاح كل ${t.nag} د</small></div><button class="chk" style="border-color:var(--r)" onclick="del('${t.id}')">🗑</button></div>`).join('')||'<p style="color:var(--m);text-align:center">لا خطط بعد</p>'}<button class="fab" onclick="openForm()">+</button>`}
  else{A.innerHTML=`<div class="top">الإعدادات</div>
   <button class="b" onclick="perm()">🔔 تفعيل الإشعارات (${S.perm==='granted'?'مفعّلة':'غير مفعّلة'})</button>
   <button class="b s" onclick="testN()">إشعار تجريبي بعد 5 ثوانٍ</button>
@@ -88,7 +88,7 @@ function render(){
   <p style="color:var(--m);line-height:1.9;font-size:14px">لضمان وصول الإلحاح والتطبيق مغلق: من إعدادات الهاتف ← التطبيقات ← إلحاح ← البطارية ← اختر «بدون قيود». وافتح التطبيق مرة في الأسبوع على الأقل ليجدّد جدولة التنبيهات.</p>
   <button class="b d" onclick="if(confirm('حذف كل البيانات؟')){localStorage.clear();location.reload()}">حذف كل البيانات</button>`}}
 let FD={icon:'📚',days:[0,1,2,3,4,5,6]};
-function form(){FD={icon:'📚',days:[0,1,2,3,4,5,6]};const o=document.createElement('div');o.className='ov';o.id='ov';
+function openForm(){FD={icon:'📚',days:[0,1,2,3,4,5,6]};const o=document.createElement('div');o.className='ov';o.id='ov';
  o.innerHTML=`<div class="bx tl"><h2 style="text-align:center;margin:0 0 8px">خطة جديدة</h2>
  <div>${TPL.map((t,i)=>`<span class="ch" onclick="tp(${i})">${t[0]} ${t[1]}</span>`).join('')}</div>
  <label>اسم المهمة</label><input id="fT" placeholder="مثال: قراءة 20 صفحة">
@@ -103,8 +103,8 @@ function add(){const ti=$('#fT').value.trim();if(!ti)return;const days=[...docum
  S.tasks.push({id:'t'+Date.now(),title:ti,note:$('#fN').value.trim(),icon:FD.icon,time:$('#fH').value||'20:00',days,nag:+$('#fG').value,created:today()});
  save();closeOv();render();if(S.perm!=='granted')perm()}
 function del(id){if(confirm('حذف الخطة؟')){S.tasks=S.tasks.filter(t=>t.id!==id);save();render()}}
-async function perm(){if(!window.LN)return alert('هذه الميزة تعمل داخل تطبيق أندرويد');try{const r=await LN.requestPermissions();S.perm=r.display;try{const x=await LN.checkExactNotificationSetting();if(x.exact_alarm!=='granted')await LN.changeExactNotificationSetting()}catch(e){}resched()}catch(e){}render()}
-async function testN(){if(!window.LN)return;try{await LN.schedule({notifications:[{id:999999,title:'إلحاح 🔔',body:'هكذا سأذكّرك! لا تتجاهلني 🦉',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},channelId:'ilhah'}]});alert('سيصلك إشعار بعد 5 ثوانٍ. اخرج من التطبيق لتراه.')}catch(e){alert('تعذّر: '+e)}}
+async function perm(){if(!window.LN)return alert('هذه الميزة تعمل داخل تطبيق أندرويد');try{await ensureCh();const r=await LN.requestPermissions();S.perm=r.display;try{const x=await LN.checkExactNotificationSetting();if(x.exact_alarm!=='granted')await LN.changeExactNotificationSetting()}catch(e){}resched()}catch(e){}render()}
+async function testN(){if(!window.LN)return;try{await ensureCh();await LN.schedule({notifications:[{id:999999,title:'إلحاح 🔔',body:'هكذا سأذكّرك! لا تتجاهلني 🦉',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},channelId:'ilhah'}]});alert('سيصلك إشعار بعد 5 ثوانٍ. اخرج من التطبيق لتراه.')}catch(e){alert('تعذّر: '+e)}}
 function ics(){const p=n=>String(n).padStart(2,'0'),BD=['SU','MO','TU','WE','TH','FR','SA'];let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Ilhah//AR\r\n';
  S.tasks.forEach(t=>{const n=new Date(),[h,m]=t.time.split(':');const d=`${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}T${h}${m}00`;
  s+=`BEGIN:VEVENT\r\nUID:${t.id}@ilhah\r\nDTSTAMP:${d}\r\nDTSTART:${d}\r\nDURATION:PT30M\r\nSUMMARY:${t.icon} ${t.title}\r\nRRULE:FREQ=WEEKLY;BYDAY=${t.days.map(x=>BD[x]).join(',')}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${t.title}\r\nTRIGGER:PT0S\r\nREPEAT:5\r\nDURATION:PT${t.nag}M\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
@@ -112,11 +112,12 @@ function ics(){const p=n=>String(n).padStart(2,'0'),BD=['SU','MO','TU','WE','TH'
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{V=b.dataset.v;render()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){render();check();resched()}});
 
-render();check();setup();setInterval(()=>{check();if(!ovOpen&&V==='today')render()},20000);
+render();check();setInterval(()=>{check();if(!ovOpen&&V==='today')render()},20000);
 
-const LN=window.LN;let rt=null;
+var LN=window.LN;var rt=null;
+async function ensureCh(){try{await LN.createChannel({id:'ilhah',name:'تنبيهات إلحاح',importance:5,visibility:1,vibration:true})}catch(e){}}
 function resched(){clearTimeout(rt);rt=setTimeout(doResched,400)}
-async function doResched(){if(!LN||S.perm!=='granted')return;try{
+async function doResched(){if(!LN||S.perm!=='granted')return;try{await ensureCh();
  const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
  const now=Date.now(),list=[];
  for(let i=0;i<7;i++){const day=new Date();day.setDate(day.getDate()+i);const k=dk(day);
@@ -132,4 +133,5 @@ async function setup(){if(!LN)return;try{
  LN.addListener('localNotificationActionPerformed',()=>{V='today';render();check()});
  const p=await LN.checkPermissions();S.perm=p.display;
  if(p.display!=='granted'&&S.tasks.length)await perm();else{resched();render()}}catch(e){}}
+setup();
 </script></body></html>
