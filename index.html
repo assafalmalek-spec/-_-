@@ -1,137 +1,158 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#131f24"><style>
-:root{--bg:#131f24;--card:#202f36;--line:#37464f;--g:#58cc02;--gd:#46a302;--t:#fff;--m:#9fb0b8;--r:#ff4b4b;--y:#ffc800}
+<meta name="theme-color" content="#101c21"><title>عزم</title>
+<style>
+:root{--bg:#0a1a1e;--m:#8fb0b0;--g:#2ee59d;--g2:#10b981;--gd:#07785a;--gold:#f5c26b;--r:#ff6b6b;--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 90px}
-.w{max-width:520px;margin:auto;padding:14px}
-.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
-.pill{background:var(--card);border-radius:20px;padding:6px 12px;margin-inline-start:6px}
-.mas{display:flex;gap:10px;align-items:center;margin:16px 0}.mas .e{font-size:56px}
-.bub{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;line-height:1.6;flex:1}
-.bar{height:14px;background:var(--card);border-radius:8px;overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--g);transition:.4s}
-.t{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
-.t.late{border-color:var(--r)}.t.ok{opacity:.55}.t b{display:block;font-size:17px}.t small{color:var(--m)}
-.ic{font-size:30px}.t .x{flex:1}
-.chk{width:46px;height:46px;border-radius:50%;border:3px solid var(--g);background:none;color:#fff;font-size:22px}.ok .chk{background:var(--g)}
-button.b{background:var(--g);box-shadow:0 4px 0 var(--gd);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-weight:800;font-size:16px;width:100%;margin-top:10px}
-button.b.s{background:var(--card);box-shadow:0 4px 0 var(--line)}button.b.d{background:var(--r);box-shadow:0 4px 0 #c33}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;padding-bottom:env(safe-area-inset-bottom);border-top:2px solid var(--line)}
-nav button{flex:1;background:none;border:0;color:var(--m);padding:12px;font-size:15px;font-weight:800}nav .on{color:var(--g)}
-.fab{position:fixed;bottom:80px;left:18px;width:58px;height:58px;border-radius:50%;background:var(--g);box-shadow:0 4px 0 var(--gd);border:0;color:#fff;font-size:32px}
-.ch{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:3px;font-weight:700;color:var(--t)}.ch.on{border-color:var(--g);color:var(--g)}
-input,select{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:#fff;padding:12px;font-size:16px;margin:6px 0}
-label{color:var(--m);font-size:14px;font-weight:700}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
-.bx{background:var(--card);border-radius:22px;padding:22px;width:100%;max-width:420px;max-height:90vh;overflow:auto;text-align:center}
-.bx.n{animation:sh .5s infinite}@keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
-.bx h2{font-size:24px;line-height:1.5}.bx .e{font-size:70px}.tl{text-align:right}
+body{margin:0;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;padding:max(env(safe-area-inset-top),12px) 0 120px;
+background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><path d='M32 4l6 15 15-6-6 15 15 6-15 6 6 15-15-6-6 15-6-15-15 6 6-15-15-6 15-6-6-15 15 6z' fill='none' stroke='%23ffffff' stroke-opacity='.05'/></svg>"),radial-gradient(110% 55% at 100% -5%,rgba(46,229,157,.28) 0,transparent 60%),radial-gradient(90% 50% at 0 105%,rgba(245,194,107,.2) 0,transparent 55%),var(--bg);background-attachment:fixed}
+.w{max-width:520px;margin:auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.sub{color:var(--m);font-size:13px;font-weight:600}.hi{font-size:25px;font-weight:900;margin-top:2px}
+.pills{display:flex;gap:6px}.pill{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:18px;padding:6px 11px;font-size:14px;font-weight:800}.pill.gold{color:var(--gold)}
+.card{background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px;box-shadow:0 16px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12);padding:16px;margin-bottom:13px}
+.hero{display:flex;gap:16px;align-items:center;margin-top:18px;background:linear-gradient(140deg,rgba(46,229,157,.22),rgba(245,194,107,.12) 70%,rgba(255,255,255,.03))}
+.ring{position:relative;width:104px;height:104px;flex:none}.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900}
+.mas{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(255,255,255,.1);box-shadow:0 0 22px rgba(46,229,157,.45);margin-bottom:6px}
+.bub{flex:1;font-weight:700;line-height:1.75;font-size:15px}
+.lv{height:9px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin-top:6px}.lv i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gold));box-shadow:0 0 12px var(--g)}
+.sec{font-weight:800;font-size:15px;color:var(--m);margin:6px 4px 10px}
+.t{display:flex;align-items:center;gap:13px;padding:13px 14px;position:relative}.t.late{border-color:rgba(255,107,107,.7);box-shadow:0 16px 36px rgba(0,0,0,.38),0 0 22px rgba(255,107,107,.25)}.t.ok{opacity:.5}
+.ic{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(145deg,hsl(var(--h,150) 65% 48%/.38),hsl(var(--h,150) 65% 48%/.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.x{flex:1;min-width:0}.x b{display:block;font-size:17px;font-weight:800}.x small{color:var(--m);font-size:13px}
+.bad{background:var(--r);border-radius:9px;padding:1px 8px;font-size:11px;margin-inline-start:7px;font-weight:800}
+.chk{width:50px;height:50px;border-radius:50%;border:2.5px solid var(--g);background:rgba(46,229,157,.1);color:#04251a;font-size:24px;font-weight:900;transition:.2s}.ok .chk{background:linear-gradient(var(--g),var(--g2));box-shadow:0 0 18px rgba(46,229,157,.6);animation:pop .35s}
+button.b{background:linear-gradient(var(--g),var(--g2));box-shadow:0 6px 0 var(--gd),0 14px 24px rgba(0,0,0,.35);color:#04251a;border:0;border-radius:18px;padding:15px;font-weight:900;font-size:16px;width:100%;margin-top:13px}
+button.b:active{transform:translateY(3px);box-shadow:0 3px 0 var(--gd)}
+button.b.s{background:rgba(255,255,255,.1);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35);border:1px solid var(--line)}button.b.d{background:linear-gradient(#ff8484,var(--r));color:#fff;box-shadow:0 6px 0 #b83a3a}
+nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(92%,440px);background:rgba(14,32,38,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:28px;display:flex;padding:6px;box-shadow:0 16px 34px rgba(0,0,0,.55)}
+nav button{flex:1;background:none;border:0;color:var(--m);padding:11px 4px;font-size:14px;font-weight:800;border-radius:22px}nav .on{color:#04251a;background:linear-gradient(var(--g),var(--g2))}
+.fab{position:fixed;bottom:96px;left:20px;width:62px;height:62px;border-radius:50%;background:linear-gradient(var(--gold),#e8a63a);box-shadow:0 6px 0 #a8731c,0 14px 28px rgba(0,0,0,.5);border:0;color:#3b2500;font-size:36px;font-weight:700}
+.ch{display:inline-block;background:rgba(255,255,255,.07);border:1.5px solid transparent;border-radius:14px;padding:8px 12px;margin:3px;font-weight:700;color:#fff}.ch.on{border-color:var(--g);color:var(--g);background:rgba(46,229,157,.14)}
+input,select,textarea{width:100%;background:rgba(0,0,0,.32);border:1.5px solid var(--line);border-radius:14px;color:#fff;padding:13px;font-size:16px;margin:5px 0;font-family:inherit}input:focus,select:focus{outline:none;border-color:var(--g)}
+label{color:var(--m);font-size:13px;font-weight:800;display:block;margin-top:12px}
+.ov{position:fixed;inset:0;background:rgba(2,10,12,.75);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;z-index:9;animation:fi .2s}
+.sheet{background:linear-gradient(rgba(24,48,54,.97),rgba(10,26,30,.99));border:1px solid var(--line);border-bottom:0;border-radius:30px 30px 0 0;padding:20px 18px 30px;width:100%;max-width:520px;max-height:92vh;overflow:auto;animation:up .3s ease-out;box-shadow:0 -14px 50px rgba(0,0,0,.65)}
+.sheet.n{text-align:center;animation:up .3s ease-out,sh .6s .3s infinite}.sheet h2{margin:0 0 6px;font-size:22px;font-weight:900}.big{font-size:78px;filter:drop-shadow(0 0 18px rgba(46,229,157,.5))}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .sm{flex:none;width:52px}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fi{from{opacity:0}}@keyframes pop{50%{transform:scale(1.25)}}@keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
 </style></head><body><div class="w" id="app"></div>
-<nav><button data-v="today">اليوم</button><button data-v="plans">الخطط</button><button data-v="set">الإعدادات</button></nav>
+<nav><button data-v="today">🏠 اليوم</button><button data-v="plans">📋 الخطط</button><button data-v="set">⚙️ الإعدادات</button></nav>
 <script src="ln.js"></script>
 <script>
-const K='ilhah_v1',$=s=>document.querySelector(s);
-let S=JSON.parse(localStorage.getItem(K)||'null')||{tasks:[],log:{},nag:{},snooze:{},xp:0,rev:0,sound:1};
-let V='today',ovOpen=false;
-const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const DN=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
-const TPL=[['📚','قراءة كتاب','21:00'],['🏃','رياضة','17:00'],['💧','شرب الماء','10:00'],['🤲','أذكار','06:00'],['📖','ورد قرآن','05:30'],['🎓','مذاكرة','19:00']];
-const msg=(t,n)=>[`حان وقت «${t}» 💪`,`لم تبدأ بعد! «${t}» تنتظرك 👀`,`ما زلت أنتظرك... «${t}» 😢`,`سلسلتك في خطر! 🔥 نفّذ «${t}» الآن`,`⚠️ إنذار أخير! لن أتركك حتى تنفّذ «${t}»`][Math.min(n,4)];
-function save(){S.rev++;localStorage.setItem(K,JSON.stringify(S));resched()}
-function pull(){return Promise.resolve()}
+const K='ilhah_v2',$=s=>document.querySelector(s);
+let S=JSON.parse(localStorage.getItem(K)||localStorage.getItem('ilhah_v1')||'null')||{tasks:[],log:{},nag:{},snooze:{},xp:0,rev:0,sound:1};
+S.tasks.forEach(t=>{if(!t.times)t.times=[t.time||'20:00'];t.cnt=t.cnt||8;t.snd=t.snd||'ding';t.nag=t.nag||10});
+let V='today',ovOpen=false,AV={};
+const LN=window.LN,CA=window.CapApp,WG=window.Widget;
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>dk(new Date());
-const due=(d=new Date())=>S.tasks.filter(t=>t.days.includes(d.getDay())&&t.created<=dk(d));
-const done=t=>S.log[today()]?.[t.id];
-const mins=t=>{const[h,m]=t.time.split(':').map(Number);return h*60+m};
+const hue=t=>{let h=0;for(const c of t.id)h=(h*7+c.charCodeAt(0))%360;return h};
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DN=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const ICONS=['📚','🏃','💧','🤲','📖','🎓','💼','🛌','🥗','💊','🧹','✍️'];
+const TPL=[['📚','قراءة كتاب','21:00'],['🏃','رياضة','17:00'],['💧','شرب الماء','10:00'],['🤲','أذكار','06:00'],['📖','ورد قرآن','05:30'],['🎓','مذاكرة','19:00']];
+const SND={ding:['جرس','ding.wav'],chime:['رنين متصاعد','chime.wav'],alarm:['منبّه','alarm.wav'],soft:['هادئ','soft.wav'],urgent:['عاجل','urgent.wav'],sys:['نغمة النظام',null],custom1:['صوتي 1','custom1.mp3'],custom2:['صوتي 2','custom2.mp3']};
+const MOT=['أنت أقوى مما تظن، ابدأ الآن 💪','خطوة صغيرة اليوم تصنع فرقًا كبيرًا ✨','لا تؤجّل، فالنجاح يبدأ بقرار 🌟','دقائق قليلة وتنتهي، وستفخر بنفسك 🚀','الاستمرار أهم من الكمال، هيّا 🔥','أنا أؤمن بك، أنجزها الآن 🤍','كل يوم تلتزم فيه يقرّبك من هدفك 🎯','ابدأ ولو بخطوة صغيرة، والباقي يسهل 🌱'];
+const ANG=['كفى تسويفًا! أين أنت؟ 😠','ثلاث تنبيهات ولا حركة؟! تحرّك الآن 😡','لن أسكت حتى تنفّذها! 🔥','أتريد أن تضيّع سلسلتك؟! قم فورًا ⚠️','أنا غاضب منك! المهمة تنتظرك منذ مدة 😤','هذا ليس وقت الأعذار، نفّذ الآن! 💢','أخجلتني بتأجيلك... هيّا! 😠','آخر إنذار! أنجزها قبل أن أنفجر 🌋'];
+function pick(a,t,n,k){let h=0;for(const c of t.id+k)h=(h*31+c.charCodeAt(0))>>>0;return a[(h+n)%a.length]}
+function msg(t,n,k=today()){if(n<3)return(t.mot&&n===0)?t.mot:pick(MOT,t,n,k);return(t.ang&&n===3)?t.ang:pick(ANG,t,n,k)}
+const mins=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 const nowM=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
-const late=t=>!done(t)&&nowM()>=mins(t);
-function streak(){let n=0;const d=new Date();for(let i=0;i<400;i++){const y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i),u=due(y);if(!u.length)continue;if(u.every(t=>S.log[dk(y)]?.[t.id]))n++;else if(i>0)break}return n}
-function mark(id){const k=today();S.log[k]=S.log[k]||{};if(!S.log[k][id]){S.log[k][id]=true;S.xp+=10}else{delete S.log[k][id];S.xp=Math.max(0,S.xp-10)}save();closeOv();render()}
-function snooze(id){S.snooze[id]=Date.now()+600000;save();closeOv()}
-function beep(){if(!S.sound)return;try{const a=new(window.AudioContext||window.webkitAudioContext)();[660,880,660].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start(a.currentTime+i*.2);o.stop(a.currentTime+i*.2+.15)})}catch(e){}}
+function occ(d=new Date()){const k=dk(d),r=[];S.tasks.forEach(t=>{if(!t.days.includes(d.getDay())||t.created>k)return;t.times.forEach(tm=>r.push({t,time:tm,m:mins(tm),key:t.id+'_'+tm.replace(':','')}))});return r.sort((a,b)=>a.m-b.m)}
+const isDone=(o,k=today())=>!!(S.log[k]?.[o.key]||(o.t.times.length===1&&S.log[k]?.[o.t.id]));
+const late=o=>!isDone(o)&&nowM()>=o.m;
+function streak(){let n=0;const d=new Date();for(let i=0;i<400;i++){const y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i),u=occ(y);if(!u.length)continue;if(u.every(o=>isDone(o,dk(y))))n++;else if(i>0)break}return n}
+function save(){S.rev++;localStorage.setItem(K,JSON.stringify(S));resched();wsync()}
+function setDone(key,v=true){const k=today();S.log[k]=S.log[k]||{};if(v&&!S.log[k][key]){S.log[k][key]=true;S.xp+=10}else if(!v&&S.log[k][key]){delete S.log[k][key];S.xp=Math.max(0,S.xp-10)}save();closeOv();render()}
+function toggle(key){const o=occ().find(x=>x.key===key);setDone(key,!(o&&isDone(o)))}
+function snooze(key){S.snooze[key]=Date.now()+600000;save();closeOv()}
+let ac=null;
+function playSnd(s){if(!S.sound)return;const f=SND[s]&&SND[s][1];try{if(f){new Audio('sounds/'+f).play()}else throw 0}catch(e){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=700;o.start();o.stop(ac.currentTime+.3)}catch(x){}}}
 function closeOv(){ovOpen=false;const o=$('#ov');if(o)o.remove()}
-function overlay(t,n){ovOpen=true;beep();navigator.vibrate&&navigator.vibrate([300,100,300,100,500]);
- const o=document.createElement('div');o.className='ov';o.id='ov';
- o.innerHTML=`<div class="bx n"><div class="e">${n>=3?'😡':n>=1?'🥺':'🦉'}</div><h2>${esc(msg(t.title,n))}</h2><button class="b" onclick="mark('${t.id}')">تم ✅</button><button class="b s" onclick="snooze('${t.id}')">ذكّرني بعد 10 دقائق</button></div>`;
- document.body.appendChild(o)}
-function check(){const k=today(),ts=Date.now();let f=null;
- for(const t of due()){if(done(t)||!late(t)||(S.snooze[t.id]||0)>ts)continue;
-  S.nag[k]=S.nag[k]||{};const g=S.nag[k][t.id]||{n:0,last:0};
-  const iv=Math.max(2,g.n>=4?t.nag/2:t.nag)*60000;if(ts-g.last<iv)continue;f={t,g}}
- if(!f)return;const{t,g}=f;
- if(document.visibilityState==='visible'){if(ovOpen)return;overlay(t,g.n)}
- 
- g.n++;g.last=ts;S.nag[k][t.id]=g;
- const rev=S.rev;localStorage.setItem(K,JSON.stringify(S));
- if(document.visibilityState==='visible')save()}
-function bubble(){const u=due();if(!u.length)return'أضف خطتك الأولى وسأبقى خلفك حتى تنفّذها 🦉';
- const l=u.filter(late);const r=u.filter(t=>!done(t));
- if(!r.length)return'أحسنت! أنجزت كل شيء اليوم 🎉 أراك غدًا... وسأذكّرك 😉';
- if(l.length){const n=Math.max(...l.map(t=>S.nag[today()]?.[t.id]?.n||0));return msg(l[0].title,n)}
- return`متبقٍ لك ${r.length} من ${u.length} اليوم. لا تؤجّل!`}
+function overlay(o,n){ovOpen=true;playSnd(o.t.snd);navigator.vibrate&&navigator.vibrate([300,100,300,100,500]);
+ const e=document.createElement('div');e.className='ov';e.id='ov';
+ e.innerHTML=`<div class="sheet n"><div class="big">${n>=3?'😡':'🦉'}</div><h2>${esc(o.t.icon+' '+o.t.title)}</h2><p style="font-size:18px;line-height:1.8">${esc(msg(o.t,n))}</p><button class="b" onclick="setDone('${o.key}')">تم ✅</button><button class="b s" onclick="snooze('${o.key}')">ذكّرني بعد 10 دقائق</button></div>`;
+ document.body.appendChild(e)}
+function check(){const k=today(),ts=Date.now();if(ovOpen)return;
+ for(const o of occ()){if(isDone(o)||!late(o)||(S.snooze[o.key]||0)>ts)continue;
+  S.nag[k]=S.nag[k]||{};const g=S.nag[k][o.key]||{n:0,last:0};
+  if(g.n>=o.t.cnt||ts-g.last<o.t.nag*60000)continue;
+  overlay(o,g.n);g.n++;g.last=ts;S.nag[k][o.key]=g;localStorage.setItem(K,JSON.stringify(S));return}}
+function bubble(){const u=occ();if(!S.tasks.length)return'أضف خطتك الأولى وسأبقى خلفك حتى تنفّذها 🦉';if(!u.length)return'لا مهام اليوم. استرح، وأراك غدًا 😉';
+ const r=u.filter(o=>!isDone(o)),l=u.filter(late);if(!r.length)return'أحسنت! أنجزت كل شيء اليوم 🎉';
+ if(l.length){const o=l[0];return msg(o.t,Math.min(S.nag[today()]?.[o.key]?.n||0,5))}
+ return`متبقٍ ${r.length} من ${u.length}. لا تؤجّل! ⏳`}
 function render(){
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===V));
- const A=$('#app');
- if(V==='today'){const u=due().sort((a,b)=>mins(a)-mins(b)),d=u.filter(done).length;
-  A.innerHTML=`<div class="top"><span>إلحاح</span><span><span class="pill">🔥 ${streak()}</span><span class="pill">⭐ ${S.xp}</span></span></div>
-  <div class="mas"><div class="e">${u.some(t=>late(t))?'🥺':'🦉'}</div><div class="bub">${esc(bubble())}</div></div>
-  <div class="bar"><i style="width:${u.length?d/u.length*100:0}%"></i></div>
-  ${u.map(t=>`<div class="t ${done(t)?'ok':''} ${late(t)?'late':''}"><span class="ic">${t.icon}</span><div class="x"><b>${esc(t.title)}</b><small>${t.time}${t.note?' · '+esc(t.note):''}</small></div><button class="chk" onclick="mark('${t.id}')">${done(t)?'✓':''}</button></div>`).join('')||'<p style="color:var(--m);text-align:center">لا مهام اليوم</p>'}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===V));const A=$('#app');
+ if(V==='today'){const u=occ(),d=u.filter(o=>isDone(o)).length,p=u.length?d/u.length:0,C=251.3,lv=Math.floor(S.xp/100)+1,hot=u.some(late);
+  const hr=new Date().getHours(),gr=hr<5?'ليلة هادئة 🌙':hr<12?'صباح الخير ☀️':hr<17?'طاب يومك 🌤️':hr<21?'مساء الخير 🌆':'ليلة موفقة 🌙',dt=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+  A.innerHTML=`<div class="top"><div><div class="sub">${dt}</div><div class="hi">${gr}</div></div><div class="pills"><span class="pill">🔥 ${streak()}</span><span class="pill gold">🏅 م${lv}</span></div></div>
+  <div class="card hero"><div class="ring"><svg viewBox="0 0 100 100" width="104" height="104"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee59d"/><stop offset="1" stop-color="#f5c26b"/></linearGradient></defs><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#rg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${p*C} ${C}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px rgba(46,229,157,.7));transition:.5s"/></svg><b>${Math.round(p*100)}%</b></div>
+  <div class="bub"><div class="mas">${hot?'🥺':'🦉'}</div>${esc(bubble())}</div></div>
+  <div class="lv"><i style="width:${S.xp%100}%"></i></div><div style="color:var(--m);font-size:12px;margin:5px 3px 16px">${S.xp%100}/100 نقطة للمستوى ${lv+1}</div><div class="sec">مهام اليوم</div>
+  ${u.map(o=>`<div class="card t ${isDone(o)?'ok':''} ${late(o)?'late':''}" style="--h:${hue(o.t)}"><div class="ic">${o.t.icon}</div><div class="x"><b>${esc(o.t.title)}${late(o)?'<span class="bad">متأخر</span>':''}</b><small>🔔 ${o.time} · كل ${o.t.nag} د</small></div><button class="chk" onclick="toggle('${o.key}')">${isDone(o)?'✓':''}</button></div>`).join('')||''}
   <button class="fab" onclick="openForm()">+</button>`}
- else if(V==='plans'){A.innerHTML=`<div class="top">خططي</div><br>${S.tasks.map(t=>`<div class="t"><span class="ic">${t.icon}</span><div class="x"><b>${esc(t.title)}</b><small>${t.days.map(d=>DN[d]).join('، ')} · ${t.time} · إلحاح كل ${t.nag} د</small></div><button class="chk" style="border-color:var(--r)" onclick="del('${t.id}')">🗑</button></div>`).join('')||'<p style="color:var(--m);text-align:center">لا خطط بعد</p>'}<button class="fab" onclick="openForm()">+</button>`}
- else{A.innerHTML=`<div class="top">الإعدادات</div>
+ else if(V==='plans'){A.innerHTML=`<div class="top"><div class="hi">خططي 📋</div></div><br>${S.tasks.map(t=>`<div class="card t" style="--h:${hue(t)}" onclick="openForm('${t.id}')"><div class="ic">${t.icon}</div><div class="x"><b>${esc(t.title)}</b><small>${t.days.length===7?'كل يوم':t.days.map(d=>DN[d]).join('، ')} · ${t.times.join(' و ')} · ${SND[t.snd]?SND[t.snd][0]:''}</small></div><button class="chk" style="border-color:var(--r);background:rgba(255,107,107,.12)" onclick="event.stopPropagation();del('${t.id}')">🗑</button></div>`).join('')||'<p style="color:var(--m);text-align:center">لا خطط بعد</p>'}<button class="fab" onclick="openForm()">+</button>`}
+ else{A.innerHTML=`<div class="top"><div class="hi">الإعدادات ⚙️</div></div>
   <button class="b" onclick="perm()">🔔 تفعيل الإشعارات (${S.perm==='granted'?'مفعّلة':'غير مفعّلة'})</button>
   <button class="b s" onclick="testN()">إشعار تجريبي بعد 5 ثوانٍ</button>
   <button class="b s" onclick="S.sound=S.sound?0:1;save();render()">الصوت داخل التطبيق: ${S.sound?'يعمل':'متوقف'}</button>
-  <p style="color:var(--m);line-height:1.9;font-size:14px">لضمان وصول الإلحاح والتطبيق مغلق: من إعدادات الهاتف ← التطبيقات ← إلحاح ← البطارية ← اختر «بدون قيود». وافتح التطبيق مرة في الأسبوع على الأقل ليجدّد جدولة التنبيهات.</p>
+  <div class="card" style="margin-top:16px;line-height:1.9;font-size:14px;color:var(--m)"><b style="color:#fff">🧩 الويدجت:</b> اضغط مطولًا على الشاشة الرئيسية ← الأدوات (Widgets) ← عزم. اضغط أي مهمة فيه لإتمامها.<br><b style="color:#fff">🔋 البطارية:</b> إعدادات الهاتف ← التطبيقات ← عزم ← البطارية ← «بدون قيود».<br><b style="color:#fff">🎵 صوتك الخاص:</b> ارفع ملف mp3 باسم custom1.mp3 إلى مستودع GitHub (بجانب index.html)، فيظهر هنا ${AV.custom1?'(مفعّل ✅)':'(غير موجود حاليًا)'}.<br>افتح التطبيق مرة في الأسبوع على الأقل ليجدّد جدولة التنبيهات.</div>
   <button class="b d" onclick="if(confirm('حذف كل البيانات؟')){localStorage.clear();location.reload()}">حذف كل البيانات</button>`}}
-let FD={icon:'📚',days:[0,1,2,3,4,5,6]};
-function openForm(){FD={icon:'📚',days:[0,1,2,3,4,5,6]};const o=document.createElement('div');o.className='ov';o.id='ov';
- o.innerHTML=`<div class="bx tl"><h2 style="text-align:center;margin:0 0 8px">خطة جديدة</h2>
- <div>${TPL.map((t,i)=>`<span class="ch" onclick="tp(${i})">${t[0]} ${t[1]}</span>`).join('')}</div>
- <label>اسم المهمة</label><input id="fT" placeholder="مثال: قراءة 20 صفحة">
- <label>ملاحظة (اختياري)</label><input id="fN">
- <label>الوقت</label><input id="fH" type="time" value="20:00">
- <label>الأيام</label><div id="fD">${DN.map((d,i)=>`<span class="ch on" data-d="${i}" onclick="this.classList.toggle('on')">${d}</span>`).join('')}</div>
- <label>ألحّ عليك كل</label><select id="fG"><option value="5">5 دقائق (شديد)</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select>
- <button class="b" onclick="add()">حفظ الخطة</button><button class="b s" onclick="closeOv()">إلغاء</button></div>`;
- document.body.appendChild(o)}
-function tp(i){$('#fT').value=TPL[i][1];$('#fH').value=TPL[i][2];FD.icon=TPL[i][0]}
-function add(){const ti=$('#fT').value.trim();if(!ti)return;const days=[...document.querySelectorAll('#fD .on')].map(e=>+e.dataset.d);if(!days.length)return;
- S.tasks.push({id:'t'+Date.now(),title:ti,note:$('#fN').value.trim(),icon:FD.icon,time:$('#fH').value||'20:00',days,nag:+$('#fG').value,created:today()});
+let F={};
+function fsync(){const g=i=>$('#'+i);if(!g('fT'))return;F.title=g('fT').value;F.nag=g('fG').value;F.cnt=g('fC').value;F.mot=g('fM').value;F.ang=g('fA').value;F.snd=g('fS').value;F.times=[...document.querySelectorAll('.ft')].map(e=>e.value)}
+function openForm(id){const t=S.tasks.find(x=>x.id===id);F=t?{id:t.id,title:t.title,icon:t.icon,times:[...t.times],days:[...t.days],nag:t.nag,cnt:t.cnt,snd:t.snd,mot:t.mot||'',ang:t.ang||''}:{icon:'📚',times:['20:00'],days:[0,1,2,3,4,5,6],nag:10,cnt:8,snd:'ding',mot:'',ang:''};fr()}
+function fr(){let e=$('#ov');if(!e){e=document.createElement('div');e.className='ov';e.id='ov';document.body.appendChild(e)}ovOpen=true;
+ const sel=Object.keys(SND).filter(k=>!k.startsWith('custom')||AV[k]);
+ e.innerHTML=`<div class="sheet"><h2>${F.id?'تعديل الخطة':'خطة جديدة'}</h2>
+ ${F.id?'':TPL.map((t,i)=>`<span class="ch" onclick="tp(${i})">${t[0]} ${t[1]}</span>`).join('')}
+ <label>اسم المهمة</label><input id="fT" value="${esc(F.title)}" placeholder="مثال: قراءة 20 صفحة">
+ <label>الأيقونة</label>${ICONS.map(i=>`<span class="ch ${F.icon===i?'on':''}" onclick="fsync();F.icon='${i}';fr()">${i}</span>`).join('')}
+ <label>أوقات التذكير (اختر ما تشاء)</label>
+ ${F.times.map((x,i)=>`<div class="row"><input class="ft" type="time" value="${x}"><button class="ch sm" style="flex:none" onclick="fsync();F.times.splice(${i},1);fr()">✕</button></div>`).join('')}
+ <button class="ch" onclick="fsync();F.times.push('12:00');fr()">+ وقت آخر</button>
+ <label>الأيام</label>${DN.map((d,i)=>`<span class="ch ${F.days.includes(i)?'on':''}" onclick="fsync();tg(${i})">${d}</span>`).join('')}
+ <div class="row"><div><label>ألحّ كل (دقيقة)</label><input id="fG" type="number" min="1" max="180" value="${F.nag}"></div><div><label>عدد التنبيهات</label><input id="fC" type="number" min="1" max="30" value="${F.cnt}"></div></div>
+ <label>صوت التنبيه</label><div class="row"><select id="fS">${sel.map(k=>`<option value="${k}" ${F.snd===k?'selected':''}>${SND[k][0]}</option>`).join('')}</select><button class="ch sm" style="flex:none;width:60px" onclick="playSnd(document.getElementById('fS').value)">▶</button></div>
+ <label>عبارتك التحفيزية (اختياري، تظهر في أول تنبيه)</label><input id="fM" value="${esc(F.mot)}">
+ <label>عبارتك الغاضبة (اختياري، تظهر عند التنبيه الرابع)</label><input id="fA" value="${esc(F.ang)}">
+ <button class="b" onclick="add()">حفظ الخطة</button><button class="b s" onclick="closeOv()">إلغاء</button></div>`}
+function tp(i){fsync();F.title=TPL[i][1];F.times=[TPL[i][2]];F.icon=TPL[i][0];fr()}
+function tg(i){F.days=F.days.includes(i)?F.days.filter(x=>x!==i):[...F.days,i];fr()}
+function add(){fsync();const title=(F.title||'').trim();if(!title)return alert('اكتب اسم المهمة');
+ const times=[...new Set(F.times.filter(x=>x))].sort();if(!times.length)return alert('أضف وقتًا واحدًا على الأقل');if(!F.days.length)return alert('اختر يومًا واحدًا على الأقل');
+ const o={title,icon:F.icon,times,days:F.days,nag:Math.min(180,Math.max(1,+F.nag||10)),cnt:Math.min(30,Math.max(1,+F.cnt||8)),snd:F.snd||'ding',mot:(F.mot||'').trim(),ang:(F.ang||'').trim()};
+ if(F.id)Object.assign(S.tasks.find(t=>t.id===F.id),o);else S.tasks.push({id:'t'+Date.now(),created:today(),...o});
  save();closeOv();render();if(S.perm!=='granted')perm()}
 function del(id){if(confirm('حذف الخطة؟')){S.tasks=S.tasks.filter(t=>t.id!==id);save();render()}}
-async function perm(){if(!window.LN)return alert('هذه الميزة تعمل داخل تطبيق أندرويد');try{await ensureCh();const r=await LN.requestPermissions();S.perm=r.display;try{const x=await LN.checkExactNotificationSetting();if(x.exact_alarm!=='granted')await LN.changeExactNotificationSetting()}catch(e){}resched()}catch(e){}render()}
-async function testN(){if(!window.LN)return;try{await ensureCh();await LN.schedule({notifications:[{id:999999,title:'إلحاح 🔔',body:'هكذا سأذكّرك! لا تتجاهلني 🦉',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},channelId:'ilhah'}]});alert('سيصلك إشعار بعد 5 ثوانٍ. اخرج من التطبيق لتراه.')}catch(e){alert('تعذّر: '+e)}}
-function ics(){const p=n=>String(n).padStart(2,'0'),BD=['SU','MO','TU','WE','TH','FR','SA'];let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Ilhah//AR\r\n';
- S.tasks.forEach(t=>{const n=new Date(),[h,m]=t.time.split(':');const d=`${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}T${h}${m}00`;
- s+=`BEGIN:VEVENT\r\nUID:${t.id}@ilhah\r\nDTSTAMP:${d}\r\nDTSTART:${d}\r\nDURATION:PT30M\r\nSUMMARY:${t.icon} ${t.title}\r\nRRULE:FREQ=WEEKLY;BYDAY=${t.days.map(x=>BD[x]).join(',')}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${t.title}\r\nTRIGGER:PT0S\r\nREPEAT:5\r\nDURATION:PT${t.nag}M\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
- s+='END:VCALENDAR';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='ilhah.ics';a.click()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{V=b.dataset.v;render()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){render();check();resched()}});
-
-render();check();setInterval(()=>{check();if(!ovOpen&&V==='today')render()},20000);
-
-var LN=window.LN;var rt=null;
-async function ensureCh(){try{await LN.createChannel({id:'ilhah',name:'تنبيهات إلحاح',importance:5,visibility:1,vibration:true})}catch(e){}}
-function resched(){clearTimeout(rt);rt=setTimeout(doResched,400)}
+const chId=s=>'ilhah_'+((SND[s]&&(!s.startsWith('custom')||AV[s]))?s:'ding');
+async function ensureCh(){if(!LN)return;for(const k of Object.keys(SND)){if(k.startsWith('custom')&&!AV[k])continue;try{const c={id:'ilhah_'+k,name:'عزم - '+SND[k][0],importance:5,visibility:1,vibration:true};if(SND[k][1])c.sound=SND[k][1];await LN.createChannel(c)}catch(e){}}
+ try{await LN.registerActionTypes({types:[{id:'NAG',actions:[{id:'done',title:'تم ✅'},{id:'later',title:'بعد 10 دقائق'}]}]})}catch(e){}}
+async function perm(){if(!LN)return alert('هذه الميزة تعمل داخل تطبيق أندرويد');try{await ensureCh();const r=await LN.requestPermissions();S.perm=r.display;try{const x=await LN.checkExactNotificationSetting();if(x.exact_alarm!=='granted')await LN.changeExactNotificationSetting()}catch(e){}resched()}catch(e){}render()}
+async function testN(){if(!LN)return;try{await ensureCh();await LN.schedule({notifications:[{id:999999,title:'🦉 عزم',body:'هكذا سأذكّرك! لا تتجاهلني 💪',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},channelId:'ilhah_ding',actionTypeId:'NAG',extra:{key:'test'}}]});alert('سيصلك إشعار بعد 5 ثوانٍ. اخرج من التطبيق لتراه.')}catch(e){alert('تعذّر: '+e)}}
+let rt=null;function resched(){clearTimeout(rt);rt=setTimeout(doResched,400)}
 async function doResched(){if(!LN||S.perm!=='granted')return;try{await ensureCh();
  const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
  const now=Date.now(),list=[];
  for(let i=0;i<7;i++){const day=new Date();day.setDate(day.getDate()+i);const k=dk(day);
-  for(const t of S.tasks){if(!t.days.includes(day.getDay())||t.created>k)continue;if(i===0&&S.log[k]?.[t.id])continue;
-   const[h,m]=t.time.split(':').map(Number);const cnt=Math.min(12,Math.max(4,Math.floor(120/t.nag)));let off=0;
-   for(let n=0;n<cnt;n++){const at=new Date(day.getFullYear(),day.getMonth(),day.getDate(),h,m+Math.round(off));off+=n>=3?Math.max(2,t.nag/2):t.nag;
-    if(at.getTime()<=now+3000)continue;list.push({at,t,n})}}}
+  for(const o of occ(day)){if(i===0&&isDone(o))continue;
+   for(let n=0;n<o.t.cnt;n++){const at=new Date(day.getFullYear(),day.getMonth(),day.getDate(),0,o.m+n*o.t.nag);
+    if(at.getTime()<=now+3000||at.getTime()<(S.snooze[o.key]||0))continue;list.push({at,o,n,k})}}}
  list.sort((a,b)=>a.at-b.at);
- const ns=list.slice(0,400).map((x,i)=>({id:i+1,title:'إلحاح '+x.t.icon,body:msg(x.t.title,x.n),schedule:{at:x.at,allowWhileIdle:true},channelId:'ilhah',extra:{id:x.t.id}}));
+ const ns=list.slice(0,400).map((x,i)=>({id:i+1,title:(x.n<3?x.o.t.icon:'😡')+' '+x.o.t.title,body:msg(x.o.t,x.n,x.k),schedule:{at:x.at,allowWhileIdle:true},channelId:chId(x.o.t.snd),actionTypeId:'NAG',extra:{key:x.o.key}}));
  if(ns.length)await LN.schedule({notifications:ns})}catch(e){console.log(e)}}
-async function setup(){if(!LN)return;try{
- await LN.createChannel({id:'ilhah',name:'تنبيهات إلحاح',importance:5,visibility:1,vibration:true});
- LN.addListener('localNotificationActionPerformed',()=>{V='today';render();check()});
- const p=await LN.checkPermissions();S.perm=p.display;
- if(p.display!=='granted'&&S.tasks.length)await perm();else{resched();render()}}catch(e){}}
-setup();
+function wsync(){if(!WG)return;try{const u=occ(),d=u.filter(o=>isDone(o)).length,L=[...u.filter(o=>!isDone(o)),...u.filter(o=>isDone(o))],rem=u.length-d;
+ WG.update({json:JSON.stringify({date:today(),title:'🦉 عزم  '+d+'/'+u.length,items:L.slice(0,5).map(o=>({id:o.key,t:o.time+'  '+o.t.icon+' '+o.t.title,done:isDone(o)?1:0})),foot:L.length>5?'+'+(L.length-5)+' مهام أخرى':(u.length&&!rem?'أحسنت! أنجزت كل شيء 🎉':(u.length?'اضغط المهمة لإتمامها':'لا مهام اليوم'))})})}catch(e){}}
+function act(a,key){if(a==='done'&&key){setDone(key,true)}else if(a==='later'&&key){snooze(key)}else{V='today';render();check();return}setTimeout(()=>{try{CA.minimizeApp()}catch(e){}},500)}
+async function setup(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{V=b.dataset.v;closeOv();render()});
+ for(const c of['custom1','custom2']){try{const r=await fetch('sounds/'+c+'.mp3',{method:'HEAD'});AV[c]=r.ok}catch(e){AV[c]=false}}
+ if(LN){try{await ensureCh();LN.addListener('localNotificationActionPerformed',e=>act(e.actionId,e.notification?.extra?.key));
+  const p=await LN.checkPermissions();S.perm=p.display;if(p.display!=='granted'&&S.tasks.length)await perm()}catch(e){}}
+ if(CA){try{CA.addListener('appUrlOpen',e=>{const m=(e.url||'').match(/done\/([^/?#]+)/);if(m)act('done',decodeURIComponent(m[1]))});const l=await CA.getLaunchUrl();const m=l&&l.url&&l.url.match(/done\/([^/?#]+)/);if(m)act('done',decodeURIComponent(m[1]))}catch(e){}}
+ resched();wsync();render()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){render();check();resched();wsync()}});
+render();check();setInterval(()=>{check();if(!ovOpen&&V==='today')render()},20000);setup();
 </script></body></html>
