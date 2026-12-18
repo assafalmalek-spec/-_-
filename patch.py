@@ -44,7 +44,13 @@ public class MainActivity extends BridgeActivity {
 ''' % PKG)
 open(JAVA + '/WidgetPlugin.java', 'w', encoding='utf8').write('''package %s;
 
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.provider.Settings;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -58,6 +64,45 @@ public class WidgetPlugin extends Plugin {
         Context c = getContext();
         c.getSharedPreferences("ilhah_widget", Context.MODE_PRIVATE).edit().putString("data", json).apply();
         IlhahWidget.refreshAll(c);
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void channelInfo(PluginCall call) {
+        JSObject r = new JSObject();
+        Context c = getContext();
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        r.put("enabled", nm.areNotificationsEnabled());
+        r.put("exists", false);
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel ch = nm.getNotificationChannel(call.getString("id", ""));
+            if (ch != null) {
+                r.put("exists", true);
+                r.put("importance", ch.getImportance());
+                r.put("sound", ch.getSound() != null ? ch.getSound().toString() : "");
+            }
+        }
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void openSettings(PluginCall call) {
+        if (Build.VERSION.SDK_INT < 26) {
+            call.resolve();
+            return;
+        }
+        Context c = getContext();
+        String id = call.getString("id", "");
+        Intent i;
+        if (id != null && !id.isEmpty()) {
+            i = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS);
+            i.putExtra(Settings.EXTRA_CHANNEL_ID, id);
+        } else {
+            i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+        }
+        i.putExtra(Settings.EXTRA_APP_PACKAGE, c.getPackageName());
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        c.startActivity(i);
         call.resolve();
     }
 }
@@ -209,7 +254,4 @@ for d, px in {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192
     for n in ('ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png'):
         icon(px).save('%s/%s' % (p, n))
 
-# ---------- 6) توقيع ثابت لتحديث التطبيق فوق القديم ----------
-ks = os.path.expanduser('~/.android'); os.makedirs(ks, exist_ok=True)
-shutil.copy('debug.keystore', ks + '/debug.keystore')
 print('patched')
