@@ -254,4 +254,13 @@ for d, px in {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192
     for n in ('ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png'):
         icon(px).save('%s/%s' % (p, n))
 
+# ---------- مكتبة قراءة PDF ----------
+os.makedirs('www/lib', exist_ok=True)
+for f in ('pdf.min.js', 'pdf.worker.min.js'):
+    src = 'node_modules/pdfjs-dist/build/' + f
+    if os.path.exists(src):
+        shutil.copy(src, 'www/lib/' + f)
+    else:
+        print('MISSING', src)
+
 print('patched')
